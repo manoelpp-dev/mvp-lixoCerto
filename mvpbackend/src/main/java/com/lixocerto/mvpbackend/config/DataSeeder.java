@@ -215,6 +215,9 @@ public class DataSeeder implements CommandLineRunner {
             if (c.length > 9 && texto(c[9]) != null) {
                 p.setStatus(texto(c[9]).toUpperCase());
             }
+            if (c.length > 11) {
+                p.setHorario_funcionamento(texto(c[11]));
+            }
             return p;
         } catch (NumberFormatException e) {
             throw new IllegalStateException("ecopontos.csv, linha " + numero + ": número inválido (num, latitude ou longitude)", e);

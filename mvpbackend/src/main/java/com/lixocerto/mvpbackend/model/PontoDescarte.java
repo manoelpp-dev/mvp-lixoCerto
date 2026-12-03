@@ -39,6 +39,9 @@ public class PontoDescarte {
     @Column(length = 20)
     private String status = "ATIVO";
 
+    @Column(length = 200)
+    private String horario_funcionamento;
+
     public Long getId() { return id; }
     public String getNome() { return nome; }
     public void setNome(String nome) { this.nome = nome; }
@@ -60,4 +63,6 @@ public class PontoDescarte {
     public void setLongitude(Double longitude) { this.longitude = longitude; }
     public String getStatus() { return status; }
     public void setStatus(String status) { this.status = status; }
+    public String getHorario_funcionamento() { return horario_funcionamento;}
+    public void setHorario_funcionamento(String horario_funcionamento) {this.horario_funcionamento = horario_funcionamento; }
 }
