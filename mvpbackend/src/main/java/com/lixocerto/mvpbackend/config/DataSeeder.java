@@ -14,6 +14,8 @@ import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -103,6 +105,56 @@ public class DataSeeder implements CommandLineRunner {
                 "Aguarde o óleo esfriar completamente após a utilização, coe o óleo para retirar restos de alimentos e armazene em garrafas PET ou recipientes resistentes, bem fechados. Não misture óleo de cozinha com óleo de motor ou outros lubrificantes.",
                 "Fabricação de sabão, detergentes e demais produtos de limpeza");
 
+        // 11 - Lâmpadas
+        instrucao(11, "LARANJA",
+                "Não descarte lâmpadas fluorescentes ou de outros tipos que contenham substâncias perigosas no lixo comum. Armazene-as cuidadosamente para evitar quebras e vazamentos. Mantenha as lâmpadas em suas embalagens originais ou proteja-as com papelão. Encaminhe-as para pontos de coleta específicos, lojas de materiais elétricos ou estabelecimentos que realizam logística reversa. Lâmpadas quebradas devem ser manuseadas com cuidado e conforme as orientações de segurança locais.",
+                "Recuperação de vidro, metais e outros componentes/ Tratamento adequado de substâncias perigosas presentes em determinados tipos de lâmpadas");
+
+        // 12 - Medicamentos
+        instrucao(12, "SEM COR ESPECÍFICA",
+                "Não descarte medicamentos vencidos ou que não serão mais utilizados no lixo comum, na pia ou no vaso sanitário. Mantenha os medicamentos em suas embalagens e leve-os até farmácias, drogarias ou unidades de saúde que possuam pontos de coleta. Não reutilize medicamentos vencidos e evite retirar comprimidos de suas embalagens antes da entrega.",
+                "Destinação por meio de sistemas especializados de coleta e tratamento de resíduos farmacêuticos/ Encaminhamento para tratamento e disposição final ambientalmente adequada");
+
+        // 13 - Roupas e tecidos
+        instrucao(13, "SEM COR ESPECÍFICA",
+                "Separe roupas, calçados e tecidos que não serão mais utilizados. Peças limpas e em boas condições podem ser doadas ou encaminhadas para brechós e instituições sociais. Tecidos rasgados ou danificados devem ser separados de outros resíduos e encaminhados para pontos de coleta têxtil, quando disponíveis. Evite descartar roupas junto aos materiais recicláveis convencionais.",
+                "Doação de roupas em boas condições/ Reutilização de tecidos para produzir panos de limpeza, bolsas e artesanato/ Transformação de fibras têxteis em novos tecidos e materiais de enchimento");
+
+        // 14 - Pneus e borracha
+        instrucao(14, "SEM COR ESPECÍFICA",
+                "Não descarte pneus em terrenos baldios, rios, calçadas ou junto ao lixo doméstico. Armazene-os em local coberto e protegido da chuva para evitar o acúmulo de água e a proliferação de mosquitos. Encaminhe pneus usados para borracharias, revendedores ou pontos de coleta especializados que participem dos sistemas de logística reversa.",
+                "Recuperação da borracha para fabricação de novos produtos/ Utilização de borracha triturada em pisos, tapetes e revestimentos/ Reaproveitamento em aplicações industriais e materiais para pavimentação");
+
+        // 15 - Entulho e construção civil
+        instrucao(15, "SEM COR ESPECÍFICA",
+                "Separe os resíduos de construção civil de acordo com o tipo de material, como concreto, tijolos, cerâmicas, madeira e metais. Armazene-os em caçambas ou recipientes apropriados. Não descarte entulho em calçadas, terrenos baldios ou junto ao lixo doméstico. Encaminhe os materiais para ecopontos ou empresas licenciadas para coleta e transporte. Tintas, solventes e outros produtos químicos devem receber destinação específica.",
+                "Britagem de concreto e tijolos para produção de agregados reciclados/ Reaproveitamento de madeira e metais/ Reutilização de telhas e tijolos em construções/ Transformação de resíduos minerais em materiais para pavimentação");
+
+        // 16 - Podas e jardinagem
+        instrucao(16, "MARROM",
+                "Separe folhas, gramas, galhos, flores e outros resíduos provenientes de jardins e podas. Retire plásticos, vasos, arames e outros materiais que não sejam orgânicos. Galhos grandes devem ser separados e encaminhados para serviços de coleta de resíduos verdes ou ecopontos. Não misture resíduos de jardinagem com materiais recicláveis convencionais.",
+                "Compostagem de folhas e restos vegetais/ Produção de adubo orgânico/ Trituração de galhos para produção de cobertura vegetal e compostagem/ Utilização de resíduos vegetais em processos de compostagem comunitária");
+
+        // 17 - Aerossóis e embalagens pressurizadas
+        instrucao(17, "LARANJA",
+                "Não perfure, amasse, queime ou exponha latas de aerossol ao calor, pois podem conter gases inflamáveis e resíduos químicos. Não tente esvaziar embalagens por meio de perfurações. Mantenha-as longe de fontes de calor e encaminhe-as para pontos de coleta que aceitem esse tipo de resíduo. Verifique as orientações do fabricante e do serviço de coleta local.",
+                "Recuperação do metal das embalagens após tratamento adequado/ Reciclagem do alumínio e do aço utilizados na fabricação das latas");
+
+        // 18 - Óleo lubrificante e automotivo
+        instrucao(18, "LARANJA",
+                "Armazene o óleo lubrificante usado em recipiente resistente, fechado e identificado, evitando vazamentos. Não misture com óleo de cozinha, água ou outros produtos químicos. Nunca despeje o óleo em pias, ralos, bueiros, rios ou no solo. Encaminhe o material para oficinas, postos de troca de óleo ou estabelecimentos autorizados que realizem a coleta especializada.",
+                "Re-refino do óleo lubrificante usado para produção de óleo básico reutilizável/ Recuperação de componentes e materiais por meio de processos industriais especializados");
+
+        // 19 - Cerâmica e porcelana
+        instrucao(19, "CINZA",
+                "Separe peças de cerâmica e porcelana de garrafas e recipientes de vidro, pois possuem composição e processos de reciclagem diferentes. Embale pedaços quebrados em papelão ou recipiente resistente para evitar acidentes. Verifique se existem pontos de coleta ou iniciativas locais que aceitem esses materiais. Quando não houver possibilidade de reaproveitamento, encaminhe para a coleta de rejeitos ou destinação específica indicada pelo município.",
+                "Reaproveitamento de fragmentos em mosaicos e artesanato/ Utilização de resíduos triturados em aplicações específicas da construção civil, quando tecnicamente permitido");
+
+        // 20 - Embalagens longa vida
+        instrucao(20, "AZUL",
+                "Esvazie completamente as embalagens longa vida, como caixas de leite, sucos e molhos. Retire o excesso de líquidos e restos de alimentos e enxágue rapidamente quando necessário. Deixe escorrer e amasse as embalagens para reduzir o volume. Encaminhe para a coleta seletiva ou cooperativas que aceitem embalagens cartonadas.",
+                "Recuperação das fibras de papel para fabricação de papel reciclado e papelão/ Recuperação das frações de plástico e alumínio para fabricação de novos produtos e materiais");
+
         // lixos: (nome, descrição, id da categoria, id da instrução, úmido?, palavras-chave)
         lixo("Papel e papelão",
                 "Folhas de papel e jornais, revistas e folhetos, caixas de papelão, cadernos e envelopes",
@@ -144,6 +196,66 @@ public class DataSeeder implements CommandLineRunner {
                 "Óleo de cozinha comum utilizado para cozinhar",
                 2, 10, true,
                 "óleo, óleo de cozinha, óleo de fritura, óleo usado, gordura, gordura de fritura, azeite, óleo frito");
+
+        // 11 - Lâmpadas
+        lixo("Lâmpadas",
+                "Lâmpadas fluorescentes, LED, incandescentes e halógenas",
+                3, 11, false,
+                "lâmpada, lâmpadas, lampada, lampadas, fluorescente, lâmpada fluorescente, lampada fluorescente, led, lâmpada led, lampada led, incandescente, halógena, halogena, luz, iluminação");
+
+        // 12 - Medicamentos
+        lixo("Medicamentos",
+                "Remédios vencidos, comprimidos, cápsulas, xaropes, pomadas e medicamentos não utilizados",
+                3, 12, false,
+                "medicamento, medicamentos, remédio, remedio, remédios, remedios, comprimido, comprimidos, cápsula, capsula, xarope, pomada, antibiótico, antibiotico, remédio vencido, medicamento vencido");
+
+        // 13 - Roupas e tecidos
+        lixo("Roupas e tecidos",
+                "Roupas usadas, calçados, tecidos, toalhas, lençóis, cortinas e retalhos",
+                3, 13, false,
+                "roupa, roupas, tecido, tecidos, camiseta, camisa, calça, calcas, bermuda, vestido, saia, meia, meias, sapato, sapatos, tênis, tenis, toalha, lençol, lencol, cortina, retalho, pano, cobertor");
+
+        // 14 - Pneus e borracha
+        lixo("Pneus e borracha",
+                "Pneus usados, câmaras de ar, mangueiras e objetos de borracha",
+                3, 14, false,
+                "pneu, pneus, borracha, câmara de ar, camara de ar, mangueira, tapete de borracha, sola de sapato, borracha automotiva");
+
+        // 15 - Entulho e construção civil
+        lixo("Entulho e construção civil",
+                "Tijolos, concreto, cimento, telhas, azulejos, cerâmicas, pedras e restos de obras",
+                3, 15, false,
+                "entulho, construção, construcao, obra, obras, tijolo, tijolos, concreto, cimento, telha, telhas, azulejo, azulejos, pedra, pedras, areia, argamassa, reboco, gesso, piso, ladrilho");
+
+        // 16 - Podas e jardinagem
+        lixo("Podas e jardinagem",
+                "Folhas secas, grama cortada, flores, galhos, troncos pequenos e restos de jardinagem",
+                1, 16, true,
+                "poda, podas, jardinagem, jardim, folha seca, folhas secas, grama, grama cortada, flores, flor, galho, galhos, tronco, troncos, mato, capim, plantas, planta");
+
+        // 17 - Aerossóis
+        lixo("Aerossóis e embalagens pressurizadas",
+                "Latas de desodorante aerosol, inseticidas, sprays, tintas em spray e outras embalagens pressurizadas",
+                3, 17, false,
+                "aerossol, aerosol, spray, desodorante aerosol, desodorante spray, inseticida, lata de spray, tinta spray, embalagem pressurizada, repelente aerosol");
+
+        // 18 - Óleo lubrificante
+        lixo("Óleo lubrificante e automotivo",
+                "Óleo de motor usado, óleo lubrificante, graxa e resíduos de lubrificação automotiva",
+                3, 18, true,
+                "óleo lubrificante, oleo lubrificante, óleo de motor, oleo de motor, óleo automotivo, oleo automotivo, graxa, lubrificante, óleo usado de carro, oleo usado de carro");
+
+        // 19 - Cerâmica e porcelana
+        lixo("Cerâmica e porcelana",
+                "Pratos quebrados, xícaras, vasos, azulejos, porcelanas e fragmentos de cerâmica",
+                4, 19, false,
+                "cerâmica, ceramica, porcelana, prato quebrado, prato, xícara, xicara, caneca, vaso de cerâmica, azulejo, louça, louça quebrada, louca, louca quebrada, porcelanato");
+
+        // 20 - Embalagens longa vida
+        lixo("Embalagens longa vida",
+                "Caixas de leite, sucos, molhos, creme de leite e outras embalagens cartonadas",
+                2, 20, false,
+                "longa vida, embalagem longa vida, caixa de leite, caixa de suco, caixa de molho, leite, suco, creme de leite, embalagem cartonada, tetra pak, tetrapak, caixa tetra pak");
     }
 
     private void categoria(int idOriginal, String descricao, String tipoDeLixo) {
@@ -185,39 +297,72 @@ public class DataSeeder implements CommandLineRunner {
                 new InputStreamReader(arquivo.getInputStream(), StandardCharsets.UTF_8))) {
             String linha;
             int numero = 0;
+            Map<String, Integer> col = new HashMap<>();
             while ((linha = leitor.readLine()) != null) {
                 numero++;
-                if (numero == 1 || linha.isBlank() || linha.startsWith("#")) continue; // cabeçalho, vazias e comentários
-                pontos.save(lerPonto(linha, numero));
+                if (linha.isBlank() || linha.startsWith("#")) continue;
+                List<String> campos = dividir(linha);
+                if (col.isEmpty()) { // primeira linha = cabeçalho
+                    for (int i = 0; i < campos.size(); i++) {
+                        col.put(campos.get(i).trim().toLowerCase(), i);
+                    }
+                    continue;
+                }
+                pontos.save(lerPonto(campos, col, numero));
             }
         } catch (IOException e) {
             throw new IllegalStateException("Não foi possível ler ecopontos.csv", e);
         }
     }
 
-    // colunas: nome;descricao;cidade;rua;num;cep;bairro;latitude;longitude;status  (status é opcional; padrão ATIVO)
-    private PontoDescarte lerPonto(String linha, int numero) {
-        String[] c = linha.split(";", -1);
-        if (c.length < 9) {
-            throw new IllegalStateException("ecopontos.csv, linha " + numero + ": esperado 9 ou 10 colunas separadas por ';'");
+    // divide a linha por ';' respeitando campos entre aspas
+    private List<String> dividir(String linha) {
+        List<String> campos = new ArrayList<>();
+        StringBuilder atual = new StringBuilder();
+        boolean entreAspas = false;
+        for (int i = 0; i < linha.length(); i++) {
+            char ch = linha.charAt(i);
+            if (ch == '"') {
+                if (entreAspas && i + 1 < linha.length() && linha.charAt(i + 1) == '"') {
+                    atual.append('"');
+                    i++;
+                } else {
+                    entreAspas = !entreAspas;
+                }
+            } else if (ch == ';' && !entreAspas) {
+                campos.add(atual.toString());
+                atual.setLength(0);
+            } else {
+                atual.append(ch);
+            }
         }
+        campos.add(atual.toString());
+        return campos;
+    }
+
+    private String campo(List<String> c, Map<String, Integer> col, String nome) {
+        Integer i = col.get(nome);
+        return (i == null || i >= c.size()) ? null : texto(c.get(i));
+    }
+
+    private PontoDescarte lerPonto(List<String> c, Map<String, Integer> col, int numero) {
         try {
             PontoDescarte p = new PontoDescarte();
-            p.setNome(obrigatorio(c[0], "nome", numero));
-            p.setDescricao(texto(c[1]));
-            p.setCidade(obrigatorio(c[2], "cidade", numero));
-            p.setRua(texto(c[3]));
-            p.setNum(texto(c[4]) == null ? null : Integer.valueOf(texto(c[4])));
-            p.setCep(texto(c[5]));
-            p.setBairro(texto(c[6]));
-            p.setLatitude(texto(c[7]) == null ? null : Double.valueOf(texto(c[7]).replace(',', '.')));
-            p.setLongitude(texto(c[8]) == null ? null : Double.valueOf(texto(c[8]).replace(',', '.')));
-            if (c.length > 9 && texto(c[9]) != null) {
-                p.setStatus(texto(c[9]).toUpperCase());
-            }
-            if (c.length > 11) {
-                p.setHorario_funcionamento(texto(c[11]));
-            }
+            p.setNome(obrigatorio(campo(c, col, "nome"), "nome", numero));
+            p.setDescricao(campo(c, col, "descricao"));
+            p.setCidade(obrigatorio(campo(c, col, "cidade"), "cidade", numero));
+            p.setRua(campo(c, col, "rua"));
+            String num = campo(c, col, "num");
+            p.setNum(num == null ? null : Integer.valueOf(num));
+            p.setCep(campo(c, col, "cep"));
+            p.setBairro(campo(c, col, "bairro"));
+            String lat = campo(c, col, "latitude");
+            p.setLatitude(lat == null ? null : Double.valueOf(lat.replace(',', '.')));
+            String lon = campo(c, col, "longitude");
+            p.setLongitude(lon == null ? null : Double.valueOf(lon.replace(',', '.')));
+            String status = campo(c, col, "status");
+            if (status != null) p.setStatus(status.toUpperCase());
+            p.setHorario_funcionamento(campo(c, col, "horario_funcionamento"));
             return p;
         } catch (NumberFormatException e) {
             throw new IllegalStateException("ecopontos.csv, linha " + numero + ": número inválido (num, latitude ou longitude)", e);
